@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="max-width: 700px; margin: auto; padding: 25px; background: white; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+
+  <h2 style="color:#1e40af; text-align:center;">🤖 AI Medical Summary</h2>
+
+  <div style="margin-top: 20px; padding: 15px; background:#f1f5f9; border-radius:8px;">
+    <h3>Summary:</h3>
+    <div style="white-space: pre-line; font-size: 15px; line-height: 1.6;">
+      {{ summary|linebreaks }}
+    </div>
+  </div>
+
+</div>
+{% endblock %}

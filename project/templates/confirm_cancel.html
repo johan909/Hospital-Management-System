@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Cancel Appointment{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: auto; background: white; padding: 30px; border-radius: 10px; text-align: center;">
+  <h2 style="color: #dc2626;">Cancel Appointment</h2>
+  <p>Are you sure you want to cancel your appointment with <strong>Dr. {{ appointment.doctor.name }}</strong> on <strong>{{ appointment.availability.date }}</strong> at <strong>{{ appointment.availability.start_time }}</strong>?</p>
+
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit" style="background-color: #dc2626; color: white; padding: 10px 20px; border: none; border-radius: 5px; margin-right: 10px;">Yes, Cancel</button>
+    <a href="{% url 'patient_dashboard' %}" style="padding: 10px 20px; background-color: #1e40af; color: white; text-decoration: none; border-radius: 5px;">Go Back</a>
+    <a href="{% url 'cancel_appointment' appointment.id %}" style="color: #dc2626; text-decoration: underline;">Cancel</a>
+
+  </form>
+</div>
+{% endblock %}

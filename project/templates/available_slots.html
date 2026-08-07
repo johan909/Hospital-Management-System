@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Available Slots{% endblock %}
+
+{% block content %}
+<style>
+  .slot-container {
+    max-width: 600px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    margin-top: 40px;
+  }
+
+  h2 {
+    text-align: center;
+    color: #1e40af;
+    margin-bottom: 20px;
+  }
+
+  .info {
+    text-align: center;
+    font-size: 16px;
+    margin-bottom: 20px;
+    color: #374151;
+  }
+
+  .slots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  .slot {
+    padding: 10px 15px;
+    background-color: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    cursor: default;
+  }
+
+  .slot.booked {
+    background-color: #e2e8f0;
+    color: #9ca3af;
+    text-decoration: line-through;
+  }
+
+  .slot.available {
+    background-color: #bbf7d0;
+    color: #065f46;
+    font-weight: bold;
+  }
+
+  .no-slots {
+    text-align: center;
+    color: #ef4444;
+    font-weight: 500;
+  }
+</style>
+
+<div class="slot-container">
+  <h2>Available Slots</h2>
+
+  <div class="info">
+    <p><strong>Doctor:</strong> {{ doctor.name }}</p>
+    <p><strong>Date:</strong> {{ selected_date }}</p>
+  </div>
+
+  {% if available_slots %}
+    <div class="slots">
+      {% for slot in available_slots %}
+        {% if slot in booked_slots %}
+          <div class="slot booked">{{ slot }}</div>
+        {% else %}
+          <div class="slot available">{{ slot }}</div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="no-slots">No slots available for the selected date.</p>
+  {% endif %}
+</div>
+{% endblock %}

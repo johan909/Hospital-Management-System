@@ -1,0 +1,98 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}Hospital{% endblock %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(rgba(255,255,255,0.15), rgba(255,255,255,0.15)),
+                  url("{% static 'img.jpg' %}") no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    header, footer {
+      background-color: rgba(30, 64, 175, 0.9);
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    nav {
+      margin-top: 10px;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 12px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      flex: 1;
+      padding: 40px 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    footer {
+      font-size: 14px;
+    }
+
+    .message {
+      color: #dc2626;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>CityCare Hospital</h1>
+    <nav>
+      <a href="{% url 'home' %}">Home</a>
+      {% if request.user.is_authenticated %}
+        {% if request.user.user_type == "doctor" %}
+          <a href="{% url 'doctor_dashboard' %}">Dashboard</a>
+          <a href="{% url 'upload_report' %}">Upload Report</a>
+        {% elif request.user.user_type == "patient" %}
+          <a href="{% url 'patient_dashboard' %}">Dashboard</a>
+        {% elif request.user.user_type == "Admin" %}
+          <a href="{% url 'admin_dashboard' %}">Admin Panel</a>
+        {% endif %}
+        <a href="{% url 'logout' %}">Logout</a>
+      {% else %}
+        <a href="{% url 'login' %}">Login</a>
+        <a href="{% url 'register_doctor' %}">Register as Doctor</a>
+        <a href="{% url 'register_patient' %}">Register as Patient</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <main>
+    {% if messages %}
+      {% for message in messages %}
+        <p class="message">{{ message }}</p>
+      {% endfor %}
+    {% endif %}
+
+    {% block content %}
+    {% endblock %}
+  </main>
+
+  <footer>
+    <p>&copy; 2025 CityCare Hospital. All rights reserved.</p>
+  </footer>
+</body>
+</html>

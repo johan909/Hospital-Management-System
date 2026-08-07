@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Upload Report{% endblock %}
+
+{% block content %}
+<style>
+  .upload-container {
+      max-width: 500px;
+      margin: auto;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  }
+
+  .upload-container h2 {
+      text-align: center;
+      color: #1d4ed8;
+      margin-bottom: 20px;
+  }
+
+  label {
+      font-weight: 600;
+      margin-top: 12px;
+      display: block;
+      color: #1e3a8a;
+  }
+
+  select, input[type="file"], textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+  }
+
+  textarea {
+      resize: vertical;
+  }
+
+  button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 12px;
+      border: none;
+      background-color: #1d4ed8;
+      color: white;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+  }
+
+  button:hover {
+      background-color: #0f3ebd;
+  }
+
+  .message {
+      color: #dc2626;
+      font-weight: 500;
+      margin-bottom: 10px;
+      text-align: center;
+  }
+</style>
+
+<div class="upload-container">
+    <h2>Upload Medical Report</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <label for="patient">Select Patient:</label>
+        <select name="patient" required>
+            <option value="">-- Select Patient --</option>
+            {% for patient in patients %}
+                <option value="{{ patient.id }}">{{ patient.name }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="report_file">Upload Report File:</label>
+        <input type="file" name="report_file" required>
+
+        <label for="description">Description (optional):</label>
+        <textarea name="description" rows="3" placeholder="Enter brief report notes..."></textarea>
+
+        <button type="submit">Upload</button>
+    </form>
+</div>
+{% endblock %}

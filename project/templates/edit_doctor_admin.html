@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width: 600px; margin: auto; padding: 30px; background: white; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+  <h2>Edit Doctor Profile</h2>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" style="background-color:#1d4ed8; color:white; padding:10px 20px; border:none; border-radius:5px;">Update</button>
+  </form>
+</div>
+{% endblock %}

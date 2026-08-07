@@ -1,0 +1,124 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Patient Registration</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background: linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.35)),
+                  url("{% static 'patient.webp' %}") no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    header, footer {
+   
+      background-color: #1e40af;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    footer {
+      margin-top: auto;
+      padding: 10px;
+    }
+
+    .registration-container {
+      background:rgb(255, 255, 255);
+      padding: 40px 50px 40px 40px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      width: 350px;
+      margin: 40px auto;
+      text-align: center;
+      margin-right:50px;
+    }
+
+    .registration-container h2 {
+      margin-bottom: 25px;
+      color: #1d4ed8;
+    }
+
+    .registration-container input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+    }
+
+    .registration-container input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 5px rgba(37, 99, 235, 0.5);
+    }
+
+    .registration-container button {
+      background-color: #2563eb;
+      color: white;
+      padding: 12px;
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .registration-container button:hover {
+      background-color: #1e40af;
+    }
+
+    .messages {
+      color: #dc2626;
+      margin-bottom: 15px;
+      font-weight: 500;
+    }
+
+    .back-link {
+      display: block;
+      margin-top: 15px;
+      color: #1d4ed8;
+      text-decoration: none;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Hospital Management System</h1>
+  </header>
+
+  <div class="registration-container">
+    <h2>Patient Registration</h2>
+    {% if messages %}
+      {% for message in messages %}
+        <p class="messages">{{ message }}</p>
+      {% endfor %}
+    {% endif %}
+    <form method="post">
+      {% csrf_token %}
+      <input type="text" name="username" placeholder="Username" required>
+      <input type="password" name="password" placeholder="Password" required>
+      <input type="text" name="name" placeholder="Full Name" required>
+      <input type="number" name="age" placeholder="Age" required>
+      <button type="submit">Register</button>
+    </form>
+    <a href="{% url 'login' %}" class="back-link">← Back to login</a>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Hospital Management System. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

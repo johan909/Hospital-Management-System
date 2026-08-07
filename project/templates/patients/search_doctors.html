@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="max-width:800px;margin:auto;">
+  <h2>Find Doctors</h2>
+  <form method="get">
+    <input type="text" name="q" value="{{ query }}" placeholder="Search by name or specialization">
+    <button type="submit">Search</button>
+  </form>
+  <ul>
+    {% for doc in doctors %}
+      <li>
+        <strong>Dr. {{ doc.name }}</strong> ({{ doc.specialization }})
+        <a href="{% url 'book_appointment_patient' doc.id %}">Book Appointment</a>
+      </li>
+    {% empty %}
+      <li>No doctors found.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

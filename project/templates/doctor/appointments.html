@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="appointments-container">
+  <h2>Appointments for {{ selected_date }}</h2>
+  {% if appointments %}
+    <ul>
+      {% for appointment in appointments %}
+        <li>
+          {{ appointment.availability.start_time|time:"H:i" }} - {{ appointment.availability.end_time|time:"H:i" }}
+          with {{ appointment.patient.name }}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No appointments for this date.</p>
+  {% endif %}
+</div>
+{% endblock %}
+

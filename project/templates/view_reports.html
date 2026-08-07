@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+  .reports-container {
+    background: rgba(255, 255, 255, 0.95);
+    max-width: 800px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  }
+
+  .reports-container h2 {
+    color: #1e40af;
+    text-align: center;
+    margin-bottom: 25px;
+  }
+
+  form.report-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 25px;
+  }
+
+  form.report-filter select,
+  form.report-filter input[type="text"],
+  form.report-filter button {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+  }
+
+  form.report-filter button {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  form.report-filter button:hover {
+    background-color: #1e40af;
+  }
+
+  .reports-scrollable {
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 10px;
+  }
+
+  .report-item {
+    background: #f8fafc;
+    border-left: 4px solid #2563eb;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+  }
+
+  .report-item strong {
+    display: block;
+    font-size: 14px;
+    color: #475569;
+    margin-bottom: 5px;
+  }
+
+  .report-item em {
+    font-style: italic;
+    color: #1e293b;
+    font-size: 15px;
+  }
+
+  .report-item a {
+    display: inline-block;
+    margin-top: 8px;
+    color: #1d4ed8;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .report-item a:hover {
+    text-decoration: underline;
+  }
+
+  .report-item small {
+    display: block;
+    color: #6b7280;
+    font-size: 13px;
+    margin-top: 5px;
+  }
+</style>
+
+<div class="reports-container">
+  <h2>Medical Reports</h2>
+
+  <form method="get" class="report-filter">
+    <select name="sort_by">
+      <option value="uploaded_at" {% if sort_by == "uploaded_at" %}selected{% endif %}>Upload Date</option>
+      <option value="description" {% if sort_by == "description" %}selected{% endif %}>Description</option>
+    </select>
+
+    <select name="order">
+      <option value="desc" {% if order == "desc" %}selected{% endif %}>Descending</option>
+      <option value="asc" {% if order == "asc" %}selected{% endif %}>Ascending</option>
+    </select>
+
+    <input type="text" name="search" placeholder="Search description..." value="{{ search_query }}">
+    <button type="submit">Apply</button>
+  </form>
+
+  <div class="reports-scrollable">
+    {% if reports %}
+      {% for report in reports %}
+        <div class="report-item">
+          <strong>{{ report.uploaded_at|date:"Y-m-d H:i" }}</strong>
+          <em>{{ report.description|default:"No description" }}</em><br>
+          <a href="{{ report.report_file.url }}" download>📄 Download Report</a>
+          {% if user.user_type != 'patient' %}
+            <small>Patient: {{ report.patient.name }}</small>
+          {% endif %}
+        </div>
+      {% endfor %}
+    {% else %}
+      <p style="text-align:center; color: #dc2626;">No reports found.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

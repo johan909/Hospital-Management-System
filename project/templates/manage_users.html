@@ -1,0 +1,13 @@
+<h2>Doctor Accounts</h2>
+<ul>
+  {% for doc in doctors %}
+    <li>{{ doc.name }} - {{ doc.specialization }}</li>
+  {% endfor %}
+</ul>
+
+<h2>Patient Accounts</h2>
+<ul>
+  {% for pat in patients %}
+    <li>{{ pat.name }} - Age: {{ pat.age }}</li>
+  {% endfor %}
+</ul>

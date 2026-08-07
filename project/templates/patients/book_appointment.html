@@ -1,0 +1,48 @@
+from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib import messages
+from django.utils.dateparse import parse_date
+from .models import Doctor, TimeSlot, Appointment
+
+from datetime import date
+
+@login_required
+def book_appointment_patient(request, doctor_id):
+    doctor = get_object_or_404(Doctor, id=doctor_id)
+    selected_date = request.GET.get('date')
+    time_slots = []
+    booked_times = []
+
+    if request.method == 'POST':
+        selected_date = request.POST.get('date')
+        slot_time = request.POST.get('slot')
+
+        if not selected_date or not slot_time:
+            messages.error(request, "Please select a date and time slot.")
+        else:
+            # Ensure the slot exists
+            slot = TimeSlot.objects.filter(doctor=doctor, date=selected_date, time=slot_time).first()
+            if not slot:
+                messages.error(request, "Invalid time slot selected.")
+            elif Appointment.objects.filter(doctor=doctor, date=selected_date, time_slot=slot_time).exists():
+                messages.error(request, "This slot is already booked.")
+            else:
+                Appointment.objects.create(
+                    doctor=doctor,
+                    patient=request.user.patient,
+                    date=selected_date,
+                    time_slot=slot_time
+                )
+                messages.success(request, "Appointment booked successfully!")
+                return redirect('patient_dashboard')
+
+    # For GET requests (or after form POST failure)
+    if selected_date:
+        time_slots = TimeSlot.objects.filter(doctor=doctor, date=selected_date).order_by('time')
+        booked_times = Appointment.objects.filter(doctor=doctor, date=selected_date).values_list('time_slot', flat=True)
+
+    return render(request, 'patients/book_appointment.html', {
+        'doctor': doctor,
+        'selected_date': selected_date,
+        'time_slots': time_slots,
+        'booked_times': booked_times,
+    })

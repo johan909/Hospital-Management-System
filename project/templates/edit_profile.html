@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Edit Profile{% endblock %}
+
+{% block content %}
+<div style="width: 90%; max-width: 600px; margin: auto; padding: 30px; background: white; border-radius: 10px; box-shadow: 0 8px 16px rgba(0,0,0,0.1);">
+  <h2 style="color: #1e40af;">Edit Your Profile</h2>
+
+  {% if messages %}
+    {% for message in messages %}
+      <p style="color: green; font-weight: bold;">{{ message }}</p>
+    {% endfor %}
+  {% endif %}
+
+  <form id="editProfileForm" method="post" enctype="multipart/form-data" style="margin-top: 20px;">
+    {% csrf_token %}
+
+    <label style="font-weight: bold;">Full Name:</label><br>
+    <input type="text" name="name" value="{{ patient.name }}" required style="width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 6px;"><br>
+
+    <label style="font-weight: bold;">Age:</label><br>
+    <input type="number" name="age" value="{{ patient.age }}" min="0" required style="width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 6px;"><br>
+
+    <label style="font-weight: bold;">Profile Picture:</label><br>
+    {% if patient.profile_picture %}
+      <img id="previewImage" src="{{ patient.profile_picture.url }}" width="120" height="120" style="border-radius: 10px; object-fit: cover; margin-bottom: 10px;"><br>
+    {% else %}
+      <img id="previewImage" src="{% static 'images/patient-icon.png' %}" width="100" height="100" style="border-radius: 10px; object-fit: cover; margin-bottom: 10px;"><br>
+    {% endif %}
+    <input id="imageInput" type="file" name="profile_picture" style="margin-bottom: 20px;"><br>
+
+    <button type="submit" style="background-color:#1d4ed8; color:white; padding:10px 20px; border:none; border-radius:6px; font-weight: bold;">Save Changes</button>
+  </form>
+</div>
+
+<!-- jQuery CDN -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+  $(document).ready(function() {
+    // Preview selected image before upload
+    $('#imageInput').on('change', function(event) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          $('#previewImage').attr('src', e.target.result);
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // Simple confirmation before submit
+    $('#editProfileForm').on('submit', function() {
+      return confirm('Are you sure you want to save these changes?');
+    });
+  });
+</script>
+{% endblock %}

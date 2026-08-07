@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Doctor Dashboard{% endblock %}
+
+{% block content %}
+<div style="max-width: 500px; margin: auto; padding: 30px; background: white; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); text-align: center;">
+
+  {% if doctor.profile_picture %}
+    <img src="{{ doctor.profile_picture.url }}" alt="Profile Picture" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin-bottom: 15px;">
+  {% else %}
+    <img src="{% static 'doctor-icon.png' %}" alt="Doctor Icon" style="width: 100px; height: 100px; margin-bottom: 15px;">
+  {% endif %}
+
+  <h2 style="color: #1e40af;">Dr. {{ doctor.name }}</h2>
+  <p><strong>Username:</strong> {{ request.user.username }}</p>
+  <p><strong>Specialization:</strong> {{ doctor.specialization }}</p>
+
+  <div style="margin-top: 25px; display: flex; flex-direction: column; gap: 10px;">
+    <a href="{% url 'upload_report' %}" style="text-decoration: none; color: white; background: #1e40af; padding: 10px 20px; border-radius: 8px;">📤 Upload Report</a>
+    <a href="{% url 'view_reports' %}" style="text-decoration: none; color: white; background: #1e40af; padding: 10px 20px; border-radius: 8px;">📄 View Reports</a>
+    <a href="{% url 'edit_doctor_profile' %}" style="text-decoration: none; color: white; background: #1e40af; padding: 10px 20px; border-radius: 8px;">✏️ Edit Profile</a>
+    <a href="{% url 'doctor_appointments' %}" style="text-decoration: none; color: white; background: #1e40af; padding: 10px 20px; border-radius: 8px;">📅 View Appointments</a>
+  </div>
+
+</div>
+{% endblock %}

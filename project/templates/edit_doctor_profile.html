@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div style="max-width: 500px; margin: auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 8px 16px rgba(0,0,0,0.1);">
+    <h2 style="color: #1e40af;">Edit Doctor Profile</h2>
+    
+    {% if doctor.profile_picture %}
+      <div style="text-align: center; margin-bottom: 20px;">
+        <img src="{{ doctor.profile_picture.url }}" alt="Profile Picture" style="width: 120px; height: 120px; object-fit: cover; border-radius: 50%;">
+      </div>
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" style="background-color:#1d4ed8; color:white; padding:10px 20px; border:none; border-radius:5px; margin-top: 10px;">Update</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,187 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hospital Homepage</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.35)),
+                  url("{% static 'img.jpg' %}") no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .navbar {
+      background-color: rgba(30, 64, 175, 0.9);
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+    }
+
+    .navbar h1 {
+      margin: 0;
+      font-size: 24px;
+    }
+
+    .navbar nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .navbar nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    .navbar nav a:hover {
+      text-decoration: underline;
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 36px;
+      background-color: #3cbcef;
+      border-radius: 4px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      min-width: 160px;
+      z-index: 1000;
+      padding: 8px 0;
+    }
+
+    .dropdown-menu a {
+      display: block;
+      padding: 10px 16px;
+      color: #003366;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .dropdown-menu a:hover {
+      background-color: #e0f0ff;
+      color: #007bff;
+    }
+
+    .register-btn {
+      background-color: #ffffff;
+      color: #1e40af;
+      font-weight: bold;
+      border: 2px solid white;
+      border-radius: 5px;
+      padding: 8px 16px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .register-btn:hover {
+      background-color: #e0f0ff;
+      color: #003366;
+    }
+
+    .dropdown:hover .dropdown-menu {
+      display: block;
+    }
+
+    .main {
+      padding: 60px 30px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .main h2 {
+      font-size: 32px;
+      color: #1d4ed8;
+      margin-bottom: 15px;
+    }
+
+    .main p {
+      font-size: 18px;
+      color: #333;
+      max-width: 600px;
+    }
+
+    .footer {
+      background-color: rgba(30, 64, 175, 0.9);
+      color: white;
+      padding: 20px 30px;
+      text-align: center;
+      width: 100%;
+    }
+
+    @media (max-width: 600px) {
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .navbar nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .main h2 {
+        font-size: 24px;
+      }
+
+      .main p {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="navbar">
+    <h1>CityCare Hospital</h1>
+    <nav>
+      <a href="{% url 'home' %}">Home</a>
+      <a href="#">About</a>
+      <a href="#">Services</a>
+      <a href="#">Contact</a>
+      <a href="{% url 'login' %}">Login</a>
+      <div class="dropdown">
+        <button class="register-btn">Register</button>
+        <div class="dropdown-menu">
+          <a href="{% url 'register_doctor' %}">As Doctor</a>
+          <a href="{% url 'register_patient' %}">As Patient</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main -->
+  <main class="main">
+    <h2>Welcome to CityCare Hospital</h2>
+    <p>Your health is our priority. We provide high-quality healthcare with advanced medical technology and experienced professionals.</p>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    &copy; 2025 CityCare Hospital. All rights reserved. | Privacy Policy | Terms of Use
+  </footer>
+
+</body>
+</html>
